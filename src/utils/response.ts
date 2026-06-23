@@ -6,12 +6,9 @@ export class AppError extends Error {
   constructor(message: string, statusCode: number = 500) {
     super(message);
     this.statusCode = statusCode;
-    Object.setPrototypeOf(this, new Target.prototype.constructor(message));
+    Object.setPrototypeOf(this, AppError.prototype);
   }
 }
-
-// Fix prototype chain manually for TS
-const Target = Error;
 
 export const successResponse = <T>(
   res: Response,
