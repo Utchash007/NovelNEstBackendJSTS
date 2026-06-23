@@ -4,6 +4,9 @@ import userRouter from './user-routes';
 import novelRouter from './novel-routes';
 import chapterRouter from './chapter-routes';
 import authorRouter from './author-routes';
+import bookmarkRouter from './bookmark-routes';
+import historyRouter from './history-routes';
+import ratingRouter from './rating-routes';
 import NovelController from '../controllers/novel-controller';
 import ChapterController from '../controllers/chapter-controller';
 
@@ -28,6 +31,15 @@ router.use('/chapter', chapterRouter);
 
 // Authors core endpoints
 router.use('/authors', authorRouter);
+
+// Bookmarks endpoints
+router.use('/bookmarks', bookmarkRouter);
+
+// Read History endpoints
+router.use('/', historyRouter);
+
+// Ratings endpoints
+router.use('/rating', ratingRouter);
 
 // Legacy/custom novel update endpoints
 router.get('/update_novel/read_count_update', NovelController.incrementReadCount);
