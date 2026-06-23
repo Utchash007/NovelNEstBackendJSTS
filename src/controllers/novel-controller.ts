@@ -189,7 +189,7 @@ export class NovelController {
   public static async create(req: Request, res: Response, next: NextFunction) {
     try {
       const novel = await NovelService.createNovel(req.body);
-      return successResponse(res, novel, 'Novel created successfully', 21);
+      return successResponse(res, novel, 'Novel created successfully', 201);
     } catch (error) {
       return next(error);
     }

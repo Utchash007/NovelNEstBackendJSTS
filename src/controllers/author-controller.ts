@@ -52,7 +52,7 @@ export class AuthorController {
   public static async create(req: Request, res: Response, next: NextFunction) {
     try {
       const author = await AuthorService.createAuthor(req.body);
-      return successResponse(res, author, 'Author created successfully', 21);
+      return successResponse(res, author, 'Author created successfully', 201);
     } catch (error) {
       return next(error);
     }

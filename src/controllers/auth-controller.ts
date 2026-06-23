@@ -12,7 +12,7 @@ export class AuthController {
       }
 
       const result = await AuthService.register(email, password, name);
-      return successResponse(res, result, 'User registered successfully', 21);
+      return successResponse(res, result, 'User registered successfully', 201);
     } catch (error) {
       return next(error);
     }

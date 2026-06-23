@@ -103,7 +103,7 @@ export class ChapterController {
   public static async create(req: Request, res: Response, next: NextFunction) {
     try {
       const chapter = await ChapterService.createChapter(req.body);
-      return successResponse(res, chapter, 'Chapter created successfully', 21);
+      return successResponse(res, chapter, 'Chapter created successfully', 201);
     } catch (error) {
       return next(error);
     }
