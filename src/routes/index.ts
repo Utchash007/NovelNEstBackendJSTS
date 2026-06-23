@@ -1,6 +1,11 @@
 import { Router } from 'express';
 import authRouter from './auth-routes';
 import userRouter from './user-routes';
+import novelRouter from './novel-routes';
+import chapterRouter from './chapter-routes';
+import authorRouter from './author-routes';
+import NovelController from '../controllers/novel-controller';
+import ChapterController from '../controllers/chapter-controller';
 
 const router = Router();
 
@@ -14,5 +19,20 @@ router.use('/auth', authRouter);
 
 // User endpoints
 router.use('/users', userRouter);
+
+// Novels core endpoints
+router.use('/novels', novelRouter);
+
+// Chapters core endpoints
+router.use('/chapter', chapterRouter);
+
+// Authors core endpoints
+router.use('/authors', authorRouter);
+
+// Legacy/custom novel update endpoints
+router.get('/update_novel/read_count_update', NovelController.incrementReadCount);
+
+// Legacy/custom novel-info chapters endpoints
+router.get('/novel-info/chapters', ChapterController.getChaptersByNovelId);
 
 export default router;
