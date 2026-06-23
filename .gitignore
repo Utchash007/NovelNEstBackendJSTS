@@ -5,3 +5,11 @@ dist
 /tmp
 *.log
 commit-msg.txt
+.agents
+specs
+AGENTS.md
+API_PATHS.md
+Appwrite.md
+implementation_plan.md
+EXPRESS_PRISMA_MIGRATION_PLAN.md
+PRISMA_SCHEMA_TRANSLATION.md
