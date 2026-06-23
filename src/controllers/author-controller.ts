@@ -14,7 +14,7 @@ export class AuthorController {
 
   public static async getAuthorById(req: Request, res: Response, next: NextFunction) {
     try {
-      const id = parseInt(req.params.id, 10);
+      const id = parseInt(req.params.id as string, 10);
       if (isNaN(id)) {
         throw new AppError('Invalid Author ID format', 400);
       }
@@ -60,7 +60,7 @@ export class AuthorController {
 
   public static async update(req: Request, res: Response, next: NextFunction) {
     try {
-      const id = parseInt(req.params.id, 10);
+      const id = parseInt(req.params.id as string, 10);
       if (isNaN(id)) {
         throw new AppError('Invalid Author ID', 400);
       }
@@ -74,7 +74,7 @@ export class AuthorController {
 
   public static async delete(req: Request, res: Response, next: NextFunction) {
     try {
-      const id = parseInt(req.params.id, 10);
+      const id = parseInt(req.params.id as string, 10);
       if (isNaN(id)) {
         throw new AppError('Invalid Author ID', 400);
       }

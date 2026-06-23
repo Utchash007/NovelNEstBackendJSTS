@@ -33,6 +33,6 @@ export const errorResponse = (
     success: false,
     message,
     statusCode,
-    ...(details && { details }),
+    ...(details ? { details } : {}),
   });
 };

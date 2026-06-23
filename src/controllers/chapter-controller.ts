@@ -14,7 +14,7 @@ export class ChapterController {
 
   public static async getChapterById(req: Request, res: Response, next: NextFunction) {
     try {
-      const id = parseInt(req.params.id, 10);
+      const id = parseInt(req.params.id as string, 10);
       if (isNaN(id)) {
         throw new AppError('Invalid Chapter ID format', 400);
       }
@@ -111,7 +111,7 @@ export class ChapterController {
 
   public static async update(req: Request, res: Response, next: NextFunction) {
     try {
-      const id = parseInt(req.params.id, 10);
+      const id = parseInt(req.params.id as string, 10);
       if (isNaN(id)) {
         throw new AppError('Invalid Chapter ID', 400);
       }
@@ -125,7 +125,7 @@ export class ChapterController {
 
   public static async delete(req: Request, res: Response, next: NextFunction) {
     try {
-      const id = parseInt(req.params.id, 10);
+      const id = parseInt(req.params.id as string, 10);
       if (isNaN(id)) {
         throw new AppError('Invalid Chapter ID', 400);
       }

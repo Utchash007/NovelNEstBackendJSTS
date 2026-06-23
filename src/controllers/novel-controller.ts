@@ -197,7 +197,7 @@ export class NovelController {
 
   public static async update(req: Request, res: Response, next: NextFunction) {
     try {
-      const id = parseInt(req.params.id, 10);
+      const id = parseInt(req.params.id as string, 10);
       if (isNaN(id)) {
         throw new AppError('Invalid Novel ID', 400);
       }
@@ -211,7 +211,7 @@ export class NovelController {
 
   public static async delete(req: Request, res: Response, next: NextFunction) {
     try {
-      const id = parseInt(req.params.id, 10);
+      const id = parseInt(req.params.id as string, 10);
       if (isNaN(id)) {
         throw new AppError('Invalid Novel ID', 400);
       }

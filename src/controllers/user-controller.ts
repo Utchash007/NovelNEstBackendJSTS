@@ -20,7 +20,7 @@ export class UserController {
    */
   public static async getUserById(req: Request, res: Response, next: NextFunction) {
     try {
-      const id = parseInt(req.params.id, 10);
+      const id = parseInt(req.params.id as string, 10);
       if (isNaN(id)) {
         throw new AppError('Invalid user ID', 400);
       }
