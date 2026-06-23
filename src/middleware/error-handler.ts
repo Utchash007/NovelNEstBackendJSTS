@@ -9,7 +9,13 @@ export const errorHandler = (
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   next: NextFunction,
 ) => {
-  logger.error(`Error: ${err.message}`, { stack: err.stack, path: req.path });
+  const isClientError = err instanceof AppError && err.statusCode < 500;
+
+  if (isClientError) {
+    logger.warn(`Client Error: ${err.message}`, { path: req.path, statusCode: err.statusCode });
+  } else {
+    logger.error(`System Error: ${err.message}`, { stack: err.stack, path: req.path });
+  }
 
   if (err instanceof AppError) {
     return errorResponse(res, err.message, err.statusCode);
