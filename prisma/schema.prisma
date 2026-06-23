@@ -1,0 +1,109 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ─── User (Appwrite sync bridge) ───────────────────────────
+model User {
+  id              Int           @id @default(autoincrement())
+  appwriteUserId  String        @unique @map("appwrite_user_id")
+  email           String?       // cached from Appwrite (optional)
+  displayName     String?       @map("display_name")
+  createdAt       DateTime      @default(now()) @map("created_at")
+
+  // Relations — all user-scoped data FKs here
+  ratings         Rating[]
+  bookmarks       Bookmark[]
+  readHistory     ReadHistory[]
+
+  @@map("users")
+}
+
+// ─── Novel ─────────────────────────────────────────────────
+model Novel {
+  novelId      Int            @id @default(autoincrement()) @map("novel_id")
+  novelName    String         @map("novel_name")
+  status       String?
+  intro        String?
+  imageLink    String?        @map("image_link")
+  rating       Float?         // Cached average from Rating table — recalculated on rating create/update
+  action       Boolean        @default(false)
+  adventure    Boolean        @default(false)
+  fantasy      Boolean        @default(false)
+  isekai       Boolean        @default(false)
+  sliceOfLife  Boolean        @default(false) @map("slice_of_life")
+  readCount    Int            @default(0)     @map("read_count")
+  chapters     NovelChapter[]
+  authors      Author[]
+  ratings      Rating[]
+  bookmarks    Bookmark[]
+  readHistory  ReadHistory[]
+
+  @@map("novel")
+}
+
+// ─── NovelChapter ──────────────────────────────────────────
+model NovelChapter {
+  descriptId   Int    @id @default(autoincrement()) @map("descript_id")
+  novelId      Int    @map("novel_id")
+  chapterNo    Int    @map("cpt_no")
+  chapterTitle String? @map("cpt_title")
+  chapterText  String? @map("cpt_text")
+  novel        Novel  @relation(fields: [novelId], references: [novelId])
+
+  @@map("novel_chapter")
+}
+
+// ─── Author ────────────────────────────────────────────────
+model Author {
+  id       Int    @id @default(autoincrement())
+  novelId  Int    @map("novel_id")
+  author   String
+  novel    Novel  @relation(fields: [novelId], references: [novelId])
+
+  @@map("authors")
+}
+
+// ─── Rating (User ↔ Novel) ─────────────────────────────────
+// One rating per user per novel. userRating range: 0.0–5.0
+model Rating {
+  ratingId    Int    @id @default(autoincrement()) @map("rating_id")
+  userId      Int    @map("user_id")
+  novelId     Int    @map("novel_id")
+  userRating  Float  @map("user_rating")  // 0.0–5.0, validated by Zod
+  user        User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  novel       Novel  @relation(fields: [novelId], references: [novelId])
+
+  @@unique([userId, novelId])  // One rating per user per novel
+  @@map("rating")
+}
+
+// ─── Bookmark (User ↔ Novel + Chapter) ─────────────────────
+// One bookmark per user per novel — tracks reading position
+model Bookmark {
+  bookmarkId  Int    @id @default(autoincrement()) @map("bookmark_id")
+  userId      Int    @map("user_id")
+  novelId     Int    @map("novel_id")
+  chapterNo   Int    @map("cpt_no")
+  user        User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  novel       Novel  @relation(fields: [novelId], references: [novelId])
+
+  @@unique([userId, novelId])  // One bookmark per user per novel
+  @@map("bookmark")
+}
+
+// ─── ReadHistory (User ↔ Novel + Chapter) ──────────────────
+model ReadHistory {
+  id          Int      @id @default(autoincrement())
+  timeline    DateTime @default(now())
+  userId      Int      @map("user_id")
+  novelId     Int      @map("novel_id")
+  chapterNo   Int      @map("cpt_no")
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  novel       Novel    @relation(fields: [novelId], references: [novelId])
+
+  @@map("read_history")
+}

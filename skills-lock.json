@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "skills": {
+    "commit-v3": {
+      "source": "foyzulkarim/skills",
+      "sourceType": "github",
+      "skillPath": "dev-pipeline/skills/commit-v3/SKILL.md",
+      "computedHash": "ef51900d6974bfc61f8bdfa85517a729f4d38ab33fe2641b528b62c759ee76ba"
+    },
+    "generate-tasks": {
+      "source": "foyzulkarim/skills",
+      "sourceType": "github",
+      "skillPath": "dev-pipeline/skills/generate-tasks/SKILL.md",
+      "computedHash": "df03213fd932f7db7bca7900ac2c7561c51eeee07a12e95dd80ae4fb374f2673"
+    },
+    "plan-architecture-v2": {
+      "source": "foyzulkarim/skills",
+      "sourceType": "github",
+      "skillPath": "dev-pipeline/skills/plan-architecture-v2/SKILL.md",
+      "computedHash": "cb4cf5cb79f803724fc5c9e3c8920b2c2f618c0bb88bc5fb4a9a5078e8ee8f0b"
+    },
+    "plan-requirements": {
+      "source": "foyzulkarim/skills",
+      "sourceType": "github",
+      "skillPath": "dev-pipeline/skills/plan-requirements/SKILL.md",
+      "computedHash": "eab842ce8bfc29df5e63b1c6d7948ba0782d4348de7c7b4ffe14a3e53d5e12aa"
+    },
+    "review": {
+      "source": "foyzulkarim/skills",
+      "sourceType": "github",
+      "skillPath": "dev-pipeline/skills/review/SKILL.md",
+      "computedHash": "974a25e1c9ecd6d15623e204673e7784581f0b4c4d1d93ac0f9579dc680a1c23"
+    },
+    "start-task": {
+      "source": "foyzulkarim/skills",
+      "sourceType": "github",
+      "skillPath": "dev-pipeline/skills/start-task/SKILL.md",
+      "computedHash": "6f661163e3e9397acf2b9068f7deab56105c8dfa762218ba960a25f875cb1e92"
+    },
+    "tdd": {
+      "source": "foyzulkarim/skills",
+      "sourceType": "github",
+      "skillPath": "dev-pipeline/skills/tdd/SKILL.md",
+      "computedHash": "efe12d757b1003ec8458d2a06a48e66e167a75ced2b5532e7ba00cda975234e3"
+    }
+  }
+}
