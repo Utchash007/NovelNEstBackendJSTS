@@ -1,4 +1,5 @@
 import prisma from '../config/database';
+import { Prisma } from '@prisma/client';
 
 export interface AdvancedSearchFilters {
   novelName?: string;
@@ -74,7 +75,7 @@ export class NovelService {
 
   public static async incrementReadCount(novelId: number) {
     // Transactional atomic increment
-    return prisma.$transaction(async (tx) => {
+    return prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       const exists = await tx.novel.findUnique({ where: { novelId } });
       if (!exists) return null;
 

@@ -55,7 +55,7 @@ export class RatingController {
         // Fetch existing user rating
         const rating = await RatingService.getUserRating(userId, parsedNovelId);
         if (!rating) {
-          return next(new AppError('Rating not found', 404));
+          return res.status(200).json(null);
         }
         return res.status(200).json(rating);
       } else if (parameter === '2') {

@@ -1,4 +1,5 @@
 import prisma from '../config/database';
+import { Prisma } from '@prisma/client';
 
 export class RatingService {
   /**
@@ -38,7 +39,7 @@ export class RatingService {
       throw new Error('Novel not found');
     }
 
-    return prisma.$transaction(async (tx) => {
+    return prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       // 1. Upsert rating record
       const ratingRecord = await tx.rating.upsert({
         where: {
