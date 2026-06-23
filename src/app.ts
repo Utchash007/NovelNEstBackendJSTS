@@ -7,7 +7,15 @@ import errorHandler from './middleware/error-handler';
 const app = express();
 
 // Apply global middleware
-app.use(cors({ origin: config.CORS_ORIGIN }));
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow all origins dynamically
+      callback(null, true);
+    },
+    credentials: true,
+  })
+);
 app.use(express.json());
 
 // Mount API routes under /api
